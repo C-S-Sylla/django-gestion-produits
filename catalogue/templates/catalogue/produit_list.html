@@ -1,0 +1,42 @@
+{% extends 'catalogue/layout.html' %}
+
+{% block content %}
+<h2>Liste des Produits</h2>
+<div class="d-flex justify-content-between mb-3">
+    <a href="{% url 'produit_add' %}" class="btn btn-primary">Ajouter un produit</a>
+    <form class="d-flex">
+        <input name="q" class="form-control me-2" type="search" placeholder="Rechercher...">
+        <button class="btn btn-outline-success" type="submit">Go</button>
+    </form>
+</div>
+
+<table class="table table-striped bg-white shadow-sm">
+    <thead>
+        <tr><th>Nom</th><th>Prix</th><th>Catégorie</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+        {% for p in page_obj %}
+        <tr>
+            <td>{{ p.nom }}</td>
+            <td>{{ p.prix }} €</td>
+            <td>{{ p.categorie.nom }}</td>
+            <td>
+                <a href="{% url 'produit_edit' p.id %}" class="btn btn-sm btn-warning">Editer</a>
+                <a href="{% url 'produit_delete' p.id %}" class="btn btn-sm btn-danger">Supprimer</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<nav>
+    <ul class="pagination">
+        {% if page_obj.has_previous %}
+            <li class="page-item"><a class="page-item" href="?page={{ page_obj.previous_page_number }}">Précédent</a></li>
+        {% endif %}
+        <li class="page-item disabled"><span class="page-link">Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}</span></li>
+        {% if page_obj.has_next %}
+            <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Suivant</a></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endblock %}

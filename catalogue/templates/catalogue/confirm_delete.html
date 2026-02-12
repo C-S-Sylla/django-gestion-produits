@@ -1,0 +1,13 @@
+{% extends 'catalogue/layout.html' %}
+
+{% block content %}
+<div class="alert alert-danger shadow-sm mx-auto" style="max-width: 500px;">
+    <h4>Confirmation de suppression</h4>
+    <p>Es-tu sûr de vouloir supprimer <strong>{{ object.nom }}</strong> ?</p>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Confirmer la suppression</button>
+        <a href="javascript:history.back()" class="btn btn-secondary">Annuler</a>
+    </form>
+</div>
+{% endblock %}
